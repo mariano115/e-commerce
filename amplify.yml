@@ -1,0 +1,18 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - npm ci --legacy-peer-deps
+    build:
+      commands:
+        # react-scripts 4 (webpack 4) needs the legacy OpenSSL provider on Node 17+
+        - export NODE_OPTIONS=--openssl-legacy-provider
+        - npm run build
+  artifacts:
+    baseDirectory: build
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - node_modules/**/*

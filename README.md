@@ -1,97 +1,61 @@
-# Getting Started with Create React App
+# Porthos – tienda de camisas
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Sitio de demostración de una camisería: catálogo con búsqueda y filtros, carrito
+persistente y páginas de contacto y login de muestra. No procesa pagos ni pedidos.
 
-## Build a Photo Gallery With React & Firebase
+- **Stack:** React 17, React Router 5, CSS propio (sin framework de UI).
+- **Sin backend:** el catálogo está en `src/data/products.js` y el carrito vive en
+  `localStorage`. No hay base de datos ni servicios externos.
+- **Marca:** el logo es el nombre en letra gótica (`src/Fonts/Old English.ttf`).
 
-https://www.youtube.com/watch?v=vUe91uOx7R0&ab_channel=TraversyMedia
+## Desarrollo
 
-## Available Scripts
+```bash
+npm install --legacy-peer-deps
+npm start            # http://localhost:3000
+npm test             # tests del carrito y del catálogo
+npm run build        # genera /build
+```
 
-In the project directory, you can run:
+`react-scripts` 4 usa webpack 4, que en Node 17 o superior necesita:
 
-### `npm start`
+```bash
+NODE_OPTIONS=--openssl-legacy-provider npm run build
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+(en PowerShell: `$env:NODE_OPTIONS="--openssl-legacy-provider"`).
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Estructura
 
-### `npm test`
+```
+src/
+  components/   Navbar, Footer, Hero, ProductsGallery, Logo, etc.
+  context/      carrito (reducer puro + provider con localStorage)
+  data/         catálogo de productos (datos de demostración)
+  styles/       editorial.css: tokens y estilos del sitio
+  views/        páginas: home, productos, carrito, contacto, login
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Publicar en AWS Amplify
 
-### `npm run build`
+El repo incluye `amplify.yml`, así que Amplify ya sabe cómo construirlo.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. En la consola de Amplify, elegí **Host web app** y conectá GitHub.
+2. Seleccioná este repositorio y la rama `main`.
+3. Revisá que detecte `amplify.yml` y creá la app.
+4. En **Hosting → Rewrites and redirects** agregá esta regla para que las rutas
+   de la app (`/productos`, `/carrito`, …) no den 404 al recargar:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+   | Source address | Target address | Type |
+   | --- | --- | --- |
+   | `</^[^.]+$\|\.(?!(css\|gif\|ico\|jpg\|js\|png\|txt\|svg\|woff\|woff2\|ttf\|map\|json\|webp)$)([^.]+$)/>` | `/index.html` | 200 (Rewrite) |
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+5. Cada push a `main` se publica automáticamente.
 
-### `npm run eject`
+Con el plan Basic de Amplify (gratis) no hace falta configurar variables de
+entorno ni secretos.
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## Notas
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
-
-App information:
-
-- App ID: 1:899844758938:web:014da7111093fe2b93ae23
-- Display name: Porthos-Front
-
-You can run this command to print out your new app's Google Services config:
-firebase apps:sdkconfig WEB 1:899844758938:web:014da7111093fe2b93ae23
-
-√ Downloading configuration data of your Firebase WEB app
-// Copy and paste this into your JavaScript code to initialize the Firebase SDK.
-// You will also need to load the Firebase SDK.
-// See https://firebase.google.com/docs/web/setup for more details.
-
-const firebaseConfig = {
-apiKey: "AIzaSyBccaO9I2L4_bP8mDT7vzRkkBi2sqjVwUw",
-authDomain: "porthos-d0a53.firebaseapp.com",
-projectId: "porthos-d0a53",
-storageBucket: "porthos-d0a53.appspot.com",
-messagingSenderId: "899844758938",
-appId: "1:899844758938:web:9d14c2820ffeef8e93ae23",
-measurementId: "G-6D69E3H5V5"
-};
+- Los precios y los talles son de demostración.
+- Las fotos de producto están en `src/images/CatalogProduct`.
