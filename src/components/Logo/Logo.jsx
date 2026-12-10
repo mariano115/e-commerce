@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 
-// Brand mark. When the official logo file is available, drop it in
-// src/images/logo.png and render <img src={logo} alt="Porthos" /> here.
+// Brand mark: the name set in the brand's gothic face (src/Fonts/Old English.ttf).
 const Logo = () => (
   <Link className="logo" to="/" aria-label="Porthos, ir al inicio">
     Porthos<span>camisería</span>

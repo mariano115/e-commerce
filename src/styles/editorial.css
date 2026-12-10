@@ -1,5 +1,12 @@
 /* Porthos - editorial minimal design system.
    Tokens and components derived from design/porthos-redesign/01-editorial-minimal.html */
+@font-face {
+  font-family: "Porthos Gothic";
+  src: url("../Fonts/Old English.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
   --bg: #faf7f0;
   --paper: #fffdf8;
@@ -28,8 +35,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; }
 /* Header */
 .site-header { border-bottom: 1px solid var(--rule); }
 .nav { display: flex; align-items: center; justify-content: space-between; min-height: 88px; gap: 24px; }
-.logo { font-family: var(--serif); font-size: 30px; text-decoration: none; letter-spacing: 0.01em; display: inline-flex; align-items: baseline; }
-.logo span { font-style: italic; color: var(--muted); font-size: 15px; margin-left: 10px; letter-spacing: 0.04em; }
+.logo { font-family: "Porthos Gothic", var(--serif); font-size: 40px; line-height: 1; text-decoration: none; letter-spacing: 0.01em; display: inline-flex; align-items: baseline; }
+.logo span { font-family: var(--serif); font-style: italic; color: var(--muted); font-size: 15px; margin-left: 10px; letter-spacing: 0.04em; }
 .logo img { height: 40px; width: auto; }
 .nav ul { display: flex; gap: 36px; list-style: none; margin: 0; padding: 0; align-items: center; }
 .nav ul a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; font-size: 15px; border-bottom: 1px solid transparent; }
@@ -154,7 +161,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; }
 .foot h2 { font-size: 13px; font-family: var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); margin-bottom: 12px; }
 .foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .foot a { text-underline-offset: 4px; }
-.foot .logo { font-size: 26px; color: var(--ink); margin-bottom: 12px; }
+.foot .logo { font-size: 34px; color: var(--ink); margin-bottom: 12px; }
 .legal { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--rule); }
 
 /* Responsive */
