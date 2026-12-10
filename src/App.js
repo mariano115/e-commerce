@@ -7,7 +7,7 @@ import ContactPage from "./views/contacto/Contacto";
 import ProductsPage from "./views/productos/Productos";
 import CartPage from "./views/carrito/Carrito";
 import { CartProvider } from "./context/CartContext";
-import "bootstrap/dist/css/bootstrap.min.css";
+import "./styles/editorial.css";
 
 const App = () => {
   return (

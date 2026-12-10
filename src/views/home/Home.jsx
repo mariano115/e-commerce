@@ -1,20 +1,19 @@
 import Navbar from "../../components/Navbar/Navbar";
-import Carousel from "../../components/Carousel/Carousel";
+import Hero from "../../components/Hero/Hero";
 import HomeCatalog from "../../components/HomeCatalog/HomeCatalog";
 import HomeBody from "../../components/HomeBody/HomeBody";
 import Footer from "../../components/Footer/Footer";
-import "./Home.css";
 
-const HomePage = () => {
-  return (
-    <div className="homePage centered">
-      <Navbar />
-      <Carousel />
+const HomePage = () => (
+  <div className="homePage">
+    <Navbar />
+    <main className="wrap">
+      <Hero />
       <HomeCatalog />
       <HomeBody />
-      <Footer />
-    </div>
-  );
-};
+    </main>
+    <Footer />
+  </div>
+);
 
 export default HomePage;

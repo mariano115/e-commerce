@@ -3,7 +3,6 @@ import Footer from "../../components/Footer/Footer";
 import { Link } from "react-router-dom";
 import products, { formatPrice } from "../../data/products";
 import { useCart } from "../../context/CartContext";
-import "./Carrito.css";
 
 const CarritoPage = () => {
   const { items, total, setQty, remove, clear } = useCart();
@@ -11,47 +10,79 @@ const CarritoPage = () => {
   return (
     <div className="carritoPage">
       <Navbar />
-      <main className="cart">
-        <h2>Tu carrito</h2>
+      <main className="wrap">
+        <div className="page-title">
+          <p className="eyebrow">Tu compra</p>
+          <h1>Carrito</h1>
+        </div>
         {items.length === 0 ? (
-          <p className="cart-empty">
-            Todavía no agregaste nada. <Link to="/productos">Ver productos</Link>
-          </p>
+          <div className="empty">
+            <h2>Tu carrito está vacío</h2>
+            <p>Todavía no agregaste ninguna camisa.</p>
+            <Link className="btn" to="/productos">
+              Ver productos
+            </Link>
+          </div>
         ) : (
-          <>
-            <ul className="cart-list">
+          <div className="cart">
+            <ul className="cart-lines">
               {items.map((l) => {
                 const p = products.find((x) => x.id === l.id);
                 if (!p) return null;
                 return (
                   <li key={l.id + l.size} className="cart-line">
-                    <img src={p.image} alt={p.name} />
-                    <div className="cart-line-info">
-                      <strong>{p.name}</strong>
-                      <span>Talle {l.size} · {formatPrice(p.price)}</span>
+                    <img className="cart-thumb" src={p.image} alt={p.name} />
+                    <div className="cart-info">
+                      <p className="cart-name">{p.name}</p>
+                      <p className="cart-meta">
+                        Talle {l.size} · {formatPrice(p.price)}
+                      </p>
                     </div>
-                    <div className="cart-qty">
-                      <button aria-label="Restar" onClick={() => setQty(l.id, l.size, l.qty - 1)}>−</button>
-                      <span>{l.qty}</span>
-                      <button aria-label="Sumar" onClick={() => setQty(l.id, l.size, l.qty + 1)}>+</button>
+                    <div className="qty">
+                      <button
+                        className="qty-btn"
+                        aria-label={"Restar " + p.name}
+                        onClick={() => setQty(l.id, l.size, l.qty - 1)}
+                      >
+                        −
+                      </button>
+                      <span className="qty-val">{l.qty}</span>
+                      <button
+                        className="qty-btn"
+                        aria-label={"Sumar " + p.name}
+                        onClick={() => setQty(l.id, l.size, l.qty + 1)}
+                      >
+                        +
+                      </button>
                     </div>
-                    <div className="cart-line-total">{formatPrice(p.price * l.qty)}</div>
-                    <button className="cart-remove" onClick={() => remove(l.id, l.size)}>Quitar</button>
+                    <p className="cart-sub">{formatPrice(p.price * l.qty)}</p>
+                    <button
+                      className="cart-remove"
+                      onClick={() => remove(l.id, l.size)}
+                    >
+                      Quitar
+                    </button>
                   </li>
                 );
               })}
             </ul>
-            <div className="cart-summary">
-              <p>Total: <strong>{formatPrice(total)}</strong></p>
-              <button className="buttons" disabled title="Sitio de demostración">
+            <aside className="summary" aria-label="Resumen">
+              <h2>Resumen</h2>
+              <div className="sum-row total">
+                <span>Total</span>
+                <strong>{formatPrice(total)}</strong>
+              </div>
+              <button className="btn" disabled title="Sitio de demostración">
                 Finalizar compra
               </button>
-              <button className="cart-clear" onClick={clear}>Vaciar carrito</button>
-              <p className="cart-demo">
+              <button className="reset-link" onClick={clear}>
+                Vaciar carrito
+              </button>
+              <p className="demoNotice">
                 Este es un sitio de demostración: no se procesan pagos ni pedidos.
               </p>
-            </div>
-          </>
+            </aside>
+          </div>
         )}
       </main>
       <Footer />

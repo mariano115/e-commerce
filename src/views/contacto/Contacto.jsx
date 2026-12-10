@@ -1,16 +1,15 @@
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import Contact from "../../components/Contacto/Contacto";
-import "./Contacto.css";
 
-const ContactoPage = () => {
-  return (
-    <div>
-      <Navbar />
+const ContactoPage = () => (
+  <div>
+    <Navbar />
+    <main className="wrap" style={{ paddingTop: 64 }}>
       <Contact />
-      <Footer />
-    </div>
-  );
-};
+    </main>
+    <Footer />
+  </div>
+);
 
 export default ContactoPage;

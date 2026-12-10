@@ -1,70 +1,38 @@
-import "./Login.css";
 import React, { useState } from "react";
-import Button from "react-bootstrap/Button";
-import Form from "react-bootstrap/Form";
 import { Link } from "react-router-dom";
 
 const Login = () => {
-  const [user, setUsername] = useState("");
+  const [user, setUser] = useState("");
   const [password, setPassword] = useState("");
   const [notice, setNotice] = useState("");
-
-  /*  const [error, setError] = useState({name:"", password:""})*/
 
   const handleSubmit = (e) => {
     e.preventDefault();
     setNotice("Sitio de demostración: el inicio de sesión no está habilitado.");
   };
 
-  const onChangeUsername = (e) => {
-    const userName = e.target.value;
-    setUsername(userName);
-  };
-
-  const onChangePassword = (e) => {
-    const password = e.target.value;
-    setPassword(password);
-  };
-
   return (
-    <form className="formBox">
-      <h2 className="loginTitle">Login</h2>
-      <div className="inputDiv">
-        <Form.Control
-          type="text"
-          name="username"
-          placeholder="Usuario"
-          value={user}
-          onChange={onChangeUsername}
-        />
+    <form className="login-box form" onSubmit={handleSubmit}>
+      <h1>Ingresar</h1>
+      <div className="field">
+        <label htmlFor="username">Usuario</label>
+        <input id="username" name="username" type="text" value={user} onChange={(e) => setUser(e.target.value)} />
       </div>
-      <div className="inputDiv">
-        <Form.Control
-          type="password"
-          name="password"
-          placeholder="Contraseña"
-          value={password}
-          onChange={onChangePassword}
-        />
+      <div className="field">
+        <label htmlFor="password">Contraseña</label>
+        <input id="password" name="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
       </div>
       {notice && (
         <p className="demoNotice" role="status">
           {notice}
         </p>
       )}
-      <div className="buttonDiv">
-        <Button
-          variant="success"
-          type="submit"
-          onClick={handleSubmit}
-          className="buttons"
-        >
+      <div className="login-actions">
+        <button className="btn" type="submit">
           Ingresar
-        </Button>
-        <Link to="/">
-          <Button variant="success" type="submit" className="buttons">
-            Volver
-          </Button>
+        </button>
+        <Link className="btn btn-line" to="/">
+          Volver
         </Link>
       </div>
     </form>

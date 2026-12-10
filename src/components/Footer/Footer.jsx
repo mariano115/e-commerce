@@ -1,48 +1,37 @@
-import "./Footer.css";
-import { NavLink } from "react-router-dom";
+import { Link } from "react-router-dom";
+import Logo from "../Logo/Logo";
 
-const Footer = () => {
-  return (
-    <div>
-      <div className="containerFooter">
-        <div className="footerContent">
-          <div>
-            <NavLink
-              className="logo-itemFooter"
-              activeClassName="is-active"
-              to="/"
-            >
-              Porthos
-            </NavLink>
-          </div>
+const Footer = () => (
+  <footer className="site-footer">
+    <div className="wrap">
+      <div className="foot">
+        <div>
+          <Logo />
           <p>
             Las colecciones Porthos llevan en su ADN todo el conocimiento y la
             tradición de una marca histórica de la Argentina en indumentaria
-            masculina. Descubrí todo lo nuevo que propone este clásico que se
-            renueva con cada una de sus colecciones
+            masculina.
           </p>
         </div>
-        <div className="redirectBox">
+        <div>
+          <h2>Navegar</h2>
           <ul>
-            <li className="redirectFooter">
-              <a href="/contacto">Contacto</a>
-            </li>
-            <li className="redirectFooter">
-              <a href="/">Formas de pago</a>
-            </li>
-            <li className="redirectFooter">
-              <a href="/login">Login</a>
-            </li>
+            <li><Link to="/productos">Productos</Link></li>
+            <li><Link to="/carrito">Carrito</Link></li>
+            <li><Link to="/contacto">Contacto</Link></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contacto</h2>
+          <ul>
+            <li>contacto@porthoscamisas.com.ar</li>
+            <li>Tel. 4671 4902</li>
           </ul>
         </div>
       </div>
-      <div className="copyright">
-        <p>© 2020 Porthos. Todos los derechos reservados</p>
-        <p>Contacto: contacto@porthoscamisas.com.ar</p>
-        <p>Telefono: 4671 4902</p>
-      </div>
+      <p className="legal">© Porthos. Sitio de demostración, no se procesan pagos ni pedidos.</p>
     </div>
-  );
-};
+  </footer>
+);
 
 export default Footer;

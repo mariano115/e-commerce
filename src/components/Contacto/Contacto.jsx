@@ -1,35 +1,10 @@
-import "./Contacto.css";
 import React, { useState } from "react";
-import contactImage from "../../images/contacto.png";
-import Form from "react-bootstrap/Form";
-import Button from "react-bootstrap/Button";
 
 const Contact = () => {
-  const [firstName, setfirstName] = useState("");
-  const [secondName, setsecondName] = useState("");
-  const [email, setemail] = useState("");
-  const [message, setmessage] = useState("");
+  const [form, setForm] = useState({ firstName: "", secondName: "", email: "", message: "" });
   const [sent, setSent] = useState(false);
 
-  const onChangefirstName = (e) => {
-    const firstName = e.target.value;
-    setfirstName(firstName);
-  };
-
-  const onChangesecondName = (e) => {
-    const secondName = e.target.value;
-    setsecondName(secondName);
-  };
-
-  const onChangeemail = (e) => {
-    const email = e.target.value;
-    setemail(email);
-  };
-
-  const onChangemessage = (e) => {
-    const message = e.target.value;
-    setmessage(message);
-  };
+  const onChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -37,77 +12,48 @@ const Contact = () => {
   };
 
   return (
-    <div className="contactContainer">
+    <section className="contact" aria-labelledby="contact-title">
       <div>
-        <img
-          src={contactImage}
-          alt="Imagen de contacto"
-          className="contactImage"
-        />
-      </div>
-      <div className="contactText">
+        <p className="eyebrow">Contacto</p>
+        <h1 id="contact-title">Hablemos de tu próximo pedido</h1>
         <p>
-          Si tenés alguna duda o comentario o simplemente querés recibir más
-          información sobre los productos de Porthos, por favor completá el
-          siguiente formulario y te atenderemos lo antes posible.
+          Si tenés alguna duda o comentario, o querés recibir más información
+          sobre los productos de Porthos, completá el formulario y te
+          atenderemos lo antes posible.
         </p>
       </div>
-      <div className="contactForm">
-        <form>
-          <div className="inputDivContact">
-            <Form.Label>Nombre</Form.Label>
-            <Form.Control
-              type="text"
-              name="name"
-              value={firstName}
-              onChange={onChangefirstName}
-            />
+      <form className="form" onSubmit={handleSubmit}>
+        <div className="row">
+          <div className="field">
+            <label htmlFor="firstName">Nombre</label>
+            <input id="firstName" name="firstName" type="text" value={form.firstName} onChange={onChange} />
           </div>
-          <div className="inputDivContact">
-            <Form.Label>Apellido</Form.Label>
-            <Form.Control
-              type="text"
-              name="secondName"
-              value={secondName}
-              onChange={onChangesecondName}
-            />
+          <div className="field">
+            <label htmlFor="secondName">Apellido</label>
+            <input id="secondName" name="secondName" type="text" value={form.secondName} onChange={onChange} />
           </div>
-          <div className="inputDivContact">
-            <Form.Label>E-Mail</Form.Label>
-            <Form.Control
-              type="text"
-              name="email"
-              value={email}
-              onChange={onChangeemail}
-            />
-          </div>
-          <div className="inputDivContact">
-            <Form.Label>Mensaje</Form.Label>
-            <Form.Control
-              as="textarea"
-              name="message"
-              value={message}
-              onChange={onChangemessage}
-            />
-          </div>
-          {sent && (
-            <p className="demoNotice" role="status">
-              Gracias, {firstName || "visitante"}. Este es un sitio de demostración: el mensaje no se envía.
-            </p>
-          )}
-          <div className="buttonContact">
-            <Button
-              variant="success"
-              type="submit"
-              onClick={handleSubmit}
-              className="buttons"
-            >
-              Enviar
-            </Button>
-          </div>
-        </form>
-      </div>
-    </div>
+        </div>
+        <div className="field">
+          <label htmlFor="email">E-mail</label>
+          <input id="email" name="email" type="email" value={form.email} onChange={onChange} />
+        </div>
+        <div className="field">
+          <label htmlFor="message">Mensaje</label>
+          <textarea id="message" name="message" value={form.message} onChange={onChange} />
+        </div>
+        {sent && (
+          <p className="demoNotice" role="status">
+            Gracias, {form.firstName || "visitante"}. Este es un sitio de
+            demostración: el mensaje no se envía.
+          </p>
+        )}
+        <div>
+          <button className="btn" type="submit">
+            Enviar
+          </button>
+        </div>
+      </form>
+    </section>
   );
 };
 

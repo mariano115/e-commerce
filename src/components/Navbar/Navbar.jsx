@@ -1,53 +1,49 @@
-import "./Navbar.css";
-import React /*, { useState }*/ from "react";
+import React from "react";
 import { NavLink } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
-//import { Link } from "react-router-dom";
+import Logo from "../Logo/Logo";
 
 const Navbar = () => {
   const { count } = useCart();
-  //const [isOpen, setOpen] = useState(false);
 
   return (
-    <div className="navbar">
-      <div className="navbar_options">
-        <NavLink
-          className="navbar_options-item"
-          activeClassName="is-active"
-          to="/"
-        >
-          Nosotros
-        </NavLink>
-
-        <NavLink
-          className="navbar_options-item"
-          activeClassName="is-active"
-          to="/productos"
-        >
-          Productos
-        </NavLink>
-
-        <NavLink
-          className="navbar_options-item"
-          activeClassName="is-active"
-          to="/contacto"
-        >
-          Contacto
-        </NavLink>
-        <NavLink
-          className="navbar_options-item"
-          activeClassName="is-active"
-          to="/carrito"
-        >
-          Carrito{count > 0 ? " (" + count + ")" : ""}
-        </NavLink>
+    <header className="site-header">
+      <div className="wrap nav">
+        <Logo />
+        <nav aria-label="Principal">
+          <ul>
+            <li>
+              <NavLink exact to="/" activeClassName="is-active">
+                Nosotros
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/productos" activeClassName="is-active">
+                Productos
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/contacto" activeClassName="is-active">
+                Contacto
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/carrito" activeClassName="is-active">
+                Carrito
+                {count > 0 && (
+                  <span
+                    className="badge"
+                    aria-label={count + (count === 1 ? " producto" : " productos")}
+                  >
+                    {count}
+                  </span>
+                )}
+              </NavLink>
+            </li>
+          </ul>
+        </nav>
       </div>
-      <div className="logo">
-        <NavLink className="logo-item" activeClassName="is-active" to="/">
-          Porthos
-        </NavLink>
-      </div>
-    </div>
+    </header>
   );
 };
 

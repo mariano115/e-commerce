@@ -1,14 +1,9 @@
 import LoginComponent from "../../components/Login/Login";
-import "./Login.css";
 
-const LoginPage = () => {
-  return (
-    <div className="loginPage ">
-      <div className="loginPageBox centered">
-        <LoginComponent />
-      </div>
-    </div>
-  );
-};
+const LoginPage = () => (
+  <main className="login-page">
+    <LoginComponent />
+  </main>
+);
 
 export default LoginPage;
