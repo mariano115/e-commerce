@@ -36,3 +36,5 @@
     transform: rotate(360deg);
   }
 }
+
+.demoNotice { color: #666; font-size: 0.9rem; margin: 8px 0; text-align: center; }

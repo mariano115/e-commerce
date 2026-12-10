@@ -3,40 +3,17 @@ import React, { useState } from "react";
 import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
 import { Link } from "react-router-dom";
-import axios from "axios";
-import endpoints from "../../config";
 
 const Login = () => {
   const [user, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  let config = {
-    headers: {
-      header1: "Access-Control-Allow-Origin: *",
-    },
-  };
+  const [notice, setNotice] = useState("");
 
   /*  const [error, setError] = useState({name:"", password:""})*/
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log(
-      "Tu nombre de usuario es: " + user + " y la password es: " + password
-    );
-    axios
-      .post(
-        endpoints.URLBackend + "login",
-        {
-          userName: user,
-          password: password,
-        },
-        config
-      )
-      .then(function (res) {
-        console.log(res);
-      })
-      .catch(function (error) {
-        console.log(error);
-      });
+    setNotice("Sitio de demostración: el inicio de sesión no está habilitado.");
   };
 
   const onChangeUsername = (e) => {
@@ -70,6 +47,11 @@ const Login = () => {
           onChange={onChangePassword}
         />
       </div>
+      {notice && (
+        <p className="demoNotice" role="status">
+          {notice}
+        </p>
+      )}
       <div className="buttonDiv">
         <Button
           variant="success"

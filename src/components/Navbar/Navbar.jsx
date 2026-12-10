@@ -1,9 +1,11 @@
 import "./Navbar.css";
 import React /*, { useState }*/ from "react";
 import { NavLink } from "react-router-dom";
+import { useCart } from "../../context/CartContext";
 //import { Link } from "react-router-dom";
 
 const Navbar = () => {
+  const { count } = useCart();
   //const [isOpen, setOpen] = useState(false);
 
   return (
@@ -31,6 +33,13 @@ const Navbar = () => {
           to="/contacto"
         >
           Contacto
+        </NavLink>
+        <NavLink
+          className="navbar_options-item"
+          activeClassName="is-active"
+          to="/carrito"
+        >
+          Carrito{count > 0 ? " (" + count + ")" : ""}
         </NavLink>
       </div>
       <div className="logo">

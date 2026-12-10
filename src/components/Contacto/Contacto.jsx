@@ -3,14 +3,13 @@ import React, { useState } from "react";
 import contactImage from "../../images/contacto.png";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
-import axios from "axios";
-import endpoints from "../../config";
 
 const Contact = () => {
   const [firstName, setfirstName] = useState("");
   const [secondName, setsecondName] = useState("");
   const [email, setemail] = useState("");
   const [message, setmessage] = useState("");
+  const [sent, setSent] = useState(false);
 
   const onChangefirstName = (e) => {
     const firstName = e.target.value;
@@ -34,34 +33,7 @@ const Contact = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log(
-      "firstName: " +
-      firstName +
-      " secondName: " +
-      secondName +
-      " email: " +
-      email +
-      " message: " +
-      message
-    );
-
-    axios
-      .post(
-        endpoints.URLBackend + "sendemail",
-        {
-          firstName: firstName,
-          secondName: secondName,
-          email: email,
-          message: message,
-        }
-        //config
-      )
-      .then(function (res) {
-        console.log(res);
-      })
-      .catch(function (error) {
-        console.log(error);
-      });
+    setSent(true);
   };
 
   return (
@@ -118,6 +90,11 @@ const Contact = () => {
               onChange={onChangemessage}
             />
           </div>
+          {sent && (
+            <p className="demoNotice" role="status">
+              Gracias, {firstName || "visitante"}. Este es un sitio de demostración: el mensaje no se envía.
+            </p>
+          )}
           <div className="buttonContact">
             <Button
               variant="success"
@@ -125,7 +102,7 @@ const Contact = () => {
               onClick={handleSubmit}
               className="buttons"
             >
-              Ingresar
+              Enviar
             </Button>
           </div>
         </form>
